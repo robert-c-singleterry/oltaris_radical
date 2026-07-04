@@ -189,7 +189,7 @@ Contains
 !
      Write ( unit=LU, fmt='(a)' ) 'RadICal Thickness File 1D'
      Write ( unit=LU, fmt='(a)' ) ' 0 0'
-     Write ( unit=LU, fmt='(3(1pe21.14,1x))' ) ( ORD%Origin(dimen), dimen=1_ikind,ORD%dimen )
+     Write ( unit=LU, fmt='(3(1pe21.13,1x))' ) ( ORD%Origin(dimen), dimen=1_ikind,ORD%dimen )
 !
      Do ray = 1_ikind, ORD%max_ray
 !
@@ -204,13 +204,13 @@ Contains
 !
         num = ORD%number_materials(ray)-offset1-offset2-offset3
         If ( num .lt. 0_ikind ) num = 0_ikind
-        Write ( unit=LU, fmt='(3(1pe21.14,1x),1x,i5.5)' ) ( ORD%ray_directions(dimen,ray), dimen=1_ikind,ORD%dimen ), num
+        Write ( unit=LU, fmt='(3(1pe21.13,1x),1x,i5.5)' ) ( ORD%ray_directions(dimen,ray), dimen=1_ikind,ORD%dimen ), num
 !
 ! Writing data outside_in
 !
         Do matnum = ORD%number_materials(ray), 1_ikind, -1_ikind
            If ( ( .not. Void_Check(ORD%matnum(matnum,ray),ORD%Material_IDs,ORD%OLTARIS_Materials) )  .and.  ( ORD%matnum(matnum,ray) .ne. 0_ikind )  .and.  ( ORD%thicknesses(matnum,ray) .ne. 0.0_rkind )  ) Then
-              Write ( unit=LU, fmt='(i5.5,1x,1pe21.14)' ) ORD%matnum(matnum,ray), ORD%thicknesses(matnum,ray)
+              Write ( unit=LU, fmt='(i5.5,1x,1pe21.13)' ) ORD%matnum(matnum,ray), ORD%thicknesses(matnum,ray)
            End If
         End Do
 !
@@ -256,7 +256,7 @@ Contains
 !
      Open ( newunit=LU, file=FILE, status='replace' )
      Do i = 1, ORD%max_partnum
-        Write ( unit=LU, fmt='(2(i7,1x),1pe21.14,1x,a)' ) ORD%material_ids(i), ORD%oltaris_ids(i), ORD%densities(i), trim(ORD%part_names(i))
+        Write ( unit=LU, fmt='(2(i7,1x),1pe21.13,1x,a)' ) ORD%material_ids(i), ORD%oltaris_ids(i), ORD%densities(i), trim(ORD%part_names(i))
      End Do
      Close ( unit=LU )
 !
@@ -285,16 +285,16 @@ Contains
 !
      Write ( unit=LU, fmt='(a)' ) 'RadICal Thickness File 3D'
      Write ( unit=LU, fmt='(a)' ) ' 0 0'
-     Write ( unit=LU, fmt='(3(1pe21.14,1x),1x,i5.5)' ) ( ORD%Origin(dimen), dimen=1_ikind,ORD%dimen ), ORD%target_mat_id
+     Write ( unit=LU, fmt='(3(1pe21.13,1x),1x,i5.5)' ) ( ORD%Origin(dimen), dimen=1_ikind,ORD%dimen ), ORD%target_mat_id
 !
      Do ray = 1_ikind, ORD%max_ray
 !
-        Write ( unit=LU, fmt='(3(1pe21.14,1x),1x,i5.5)' ) ( ORD%ray_directions(dimen,ray), dimen=1_ikind,ORD%dimen ), ORD%number_materials(ray)
+        Write ( unit=LU, fmt='(3(1pe21.13,1x),1x,i5.5)' ) ( ORD%ray_directions(dimen,ray), dimen=1_ikind,ORD%dimen ), ORD%number_materials(ray)
 !
 ! Writing data inside_out
 !
         Do matnum = 1_ikind, ORD%number_materials(ray)
-           Write ( unit=LU, fmt='(i5.5,1x,1pe21.14)' ) ORD%matnum(matnum,ray), ORD%thicknesses(matnum,ray)
+           Write ( unit=LU, fmt='(i5.5,1x,1pe21.13)' ) ORD%matnum(matnum,ray), ORD%thicknesses(matnum,ray)
         End Do
 !
      End Do
@@ -311,7 +311,7 @@ Contains
 !
      Open ( newunit=LU, file=FILE, status='replace' )
      Do i = 1, ORD%max_partnum
-        Write ( unit=LU, fmt='(i7,1x,a,1x,a,1pe21.14)' ) ORD%material_ids(i), trim(ORD%part_names(i)), trim(ORD%oltaris_materials(i)), ORD%densities(i)
+        Write ( unit=LU, fmt='(i7,1x,a,1x,a,1pe21.13)' ) ORD%material_ids(i), trim(ORD%part_names(i)), trim(ORD%oltaris_materials(i)), ORD%densities(i)
      End Do
      Close ( unit=LU )
 !
